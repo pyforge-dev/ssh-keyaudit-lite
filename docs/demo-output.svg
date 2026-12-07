@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="812" height="386" viewBox="0 0 812 386" role="img" aria-label="ssh-keyaudit-lite — built-in demo">
+  <title>ssh-keyaudit-lite — built-in demo</title>
+  <defs>
+    <style><![CDATA[
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+      .prompt { fill: #3dd68c; }
+      .cmd { fill: #f8f8f2; }
+      .out { fill: #d6d6d6; }
+      .exit { fill: #8be9fd; }
+      .title { fill: #a0a0a0; font-size: 11px; }
+    ]]></style>
+  </defs>
+  <rect width="100%" height="100%" rx="8" fill="#1e1e1e"/>
+  <circle cx="16" cy="12" r="5" fill="#ff5f56"/>
+  <circle cx="34" cy="12" r="5" fill="#ffbd2e"/>
+  <circle cx="52" cy="12" r="5" fill="#27c93f"/>
+  <text x="70" y="16" class="title">ssh-keyaudit-lite — built-in demo</text>
+  <text x="16" y="46" class="prompt">$ </text><text x="31.6" y="46" class="cmd">python3 ssh_keyaudit_lite.py --demo</text>
+<text x="16" y="66" class="out">ssh-keyaudit-lite 0.1.1: demo (built-in sample authorized_keys)</text>
+<text x="16" y="86" class="out"></text>
+<text x="16" y="106" class="out">  OK    line 2: 256 SHA256:ehngEyw0ibJhOPXM8qj4kHqp7PMOVB8whu2zTPeF2Dc alice@laptop (ED25519)</text>
+<text x="16" y="126" class="out">  FLAG  line 3: 1024 SHA256:8r4r4yg1OcSAK7Bz9sMFslRJNPLryUYiOko0gbhQGOw bob@old-laptop (RSA)</text>
+<text x="16" y="146" class="out">          - WEAK_RSA: RSA key is 1024 bits, below 3072</text>
+<text x="16" y="166" class="out">  FLAG  line 4: 256 SHA256:qoGqsyZZLKieeTNmmTa5cxqEaRS0oE9CI9MpxJV+VpE no comment (ED25519)</text>
+<text x="16" y="186" class="out">          - NO_COMMENT: no comment, so the key owner cannot be told from the file</text>
+<text x="16" y="206" class="out">  FLAG  line 5: 1024 SHA256:1+DAnFbM29PkFgyIxsfhJPVm0c/YXZ4Zr1hP+xtf7qI legacy-ci (DSA)</text>
+<text x="16" y="226" class="out">          - DSA_KEY: DSA keys are deprecated (disabled by default since OpenSSH 7.0, removed in Ope…</text>
+<text x="16" y="246" class="out">  FLAG  line 6: invalid line</text>
+<text x="16" y="266" class="out">          - INVALID_LINE: invalid base64 key data (Only base64 data is allowed)</text>
+<text x="16" y="286" class="out"></text>
+<text x="16" y="306" class="out">4 key(s): 1 OK, 3 flagged (1 DSA, 1 RSA &lt; 3072 bits, 1 no comment); 1 invalid line(s).</text>
+<text x="16" y="326" class="out">Read-only: the file was not changed.</text>
+<text x="16" y="346" class="exit">[exit 1]</text>
+</svg>
