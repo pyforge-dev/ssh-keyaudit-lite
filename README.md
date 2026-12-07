@@ -50,7 +50,7 @@ ssh-keyaudit-lite --help
 Or download the single file (Python 3.9+, stdlib only, no extra packages):
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/alessio1999xx-debug/ssh-keyaudit-lite/main/ssh_keyaudit_lite.py
+curl -fsSLO https://raw.githubusercontent.com/pyforge-dev/ssh-keyaudit-lite/main/ssh_keyaudit_lite.py
 python3 ssh_keyaudit_lite.py --help
 ```
 

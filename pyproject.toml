@@ -42,8 +42,8 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://py-forge.com/products/ssh-keyaudit-fleet-key-inventory?utm_source=pypi&utm_medium=project_page&utm_campaign=ssh-keyaudit-lite"
-Source = "https://github.com/alessio1999xx-debug/ssh-keyaudit-lite"
-Repository = "https://github.com/alessio1999xx-debug/ssh-keyaudit-lite"
+Source = "https://github.com/pyforge-dev/ssh-keyaudit-lite"
+Repository = "https://github.com/pyforge-dev/ssh-keyaudit-lite"
 
 [project.scripts]
 ssh-keyaudit-lite = "ssh_keyaudit_lite:main"
