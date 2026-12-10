@@ -2,7 +2,7 @@
 
 ssh-keyaudit-lite helps with a quick audit of authorized_keys on one machine: it reads one `authorized_keys` file and prints, for every key, the SHA256 fingerprint (same format as `ssh-keygen -lf`), the key type, the key size in bits and the comment. It flags DSA keys, RSA keys below 3072 bits, keys with no comment, and lines that are not valid keys. It exits `1` when something is flagged, so it fits a cron job or a pre-check script. It never edits the file. One file, Python 3.9+ standard library only, MIT.
 
-Need to audit a whole fleet, find keys reused across hosts, map keys to owners, or get a removal plan? That is the full [SSH KeyAudit](https://py-forge.com/products/ssh-keyaudit-fleet-key-inventory?utm_source=github&utm_medium=readme&utm_campaign=ssh-keyaudit-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=ssh-keyaudit-lite) ($99, one payment).
+Need to audit a whole fleet, find keys reused across hosts, map keys to owners, or get a removal plan? That is the full [SSH KeyAudit](https://py-forge.com/products/ssh-keyaudit-fleet-key-inventory?utm_source=github&utm_medium=readme&utm_campaign=ssh-keyaudit-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=ssh-keyaudit-lite) ($99, one payment).
 
 - Optional `pip install`, or just download the one file. No config, no state, no network access.
 - Reads one file (default `~/.ssh/authorized_keys`, or a path you pass, or `-` for stdin). Nothing is written.
@@ -16,9 +16,7 @@ Recorded on November 24, 2026 with asciinema + agg; real command and output, no 
 
 ## Demo
 
-![Real terminal output of ssh-keyaudit-lite — built-in demo, recorded 7 Dec 2026 (Europe/Rome), exit code 1.](docs/demo-output.svg)
-
-Recorded 7 Dec 2026 (Europe/Rome) on this box; real command and output, no simulated results.
+Real output of the built-in demo (a sample authorized_keys with public test keys), ssh-keyaudit-lite 0.1.1:
 
 ```console
 $ python3 ssh_keyaudit_lite.py --demo
@@ -38,7 +36,7 @@ ssh-keyaudit-lite 0.1.1: demo (built-in sample authorized_keys)
 Read-only: the file was not changed.
 ```
 
-Exit code `1`.
+Exit code `1`, because three keys and one line were flagged. Run it yourself after Install, offline: `python3 ssh_keyaudit_lite.py --demo`.
 
 ## Install
 
@@ -53,28 +51,6 @@ Or download the single file (Python 3.9+, stdlib only, no extra packages):
 curl -fsSLO https://raw.githubusercontent.com/pyforge-dev/ssh-keyaudit-lite/main/ssh_keyaudit_lite.py
 python3 ssh_keyaudit_lite.py --help
 ```
-
-## See the output first (offline demo)
-
-```bash
-python3 ssh_keyaudit_lite.py --demo
-# ssh-keyaudit-lite 0.1.1: demo (built-in sample authorized_keys)
-#
-#   OK    line 2: 256 SHA256:ehngEyw0ibJhOPXM8qj4kHqp7PMOVB8whu2zTPeF2Dc alice@laptop (ED25519)
-#   FLAG  line 3: 1024 SHA256:8r4r4yg1OcSAK7Bz9sMFslRJNPLryUYiOko0gbhQGOw bob@old-laptop (RSA)
-#           - WEAK_RSA: RSA key is 1024 bits, below 3072
-#   FLAG  line 4: 256 SHA256:qoGqsyZZLKieeTNmmTa5cxqEaRS0oE9CI9MpxJV+VpE no comment (ED25519)
-#           - NO_COMMENT: no comment, so the key owner cannot be told from the file
-#   FLAG  line 5: 1024 SHA256:1+DAnFbM29PkFgyIxsfhJPVm0c/YXZ4Zr1hP+xtf7qI legacy-ci (DSA)
-#           - DSA_KEY: DSA keys are deprecated (disabled by default since OpenSSH 7.0, removed in OpenSSH 10.0)
-#   FLAG  line 6: invalid line
-#           - INVALID_LINE: invalid base64 key data (Only base64 data is allowed)
-#
-# 4 key(s): 1 OK, 3 flagged (1 DSA, 1 RSA < 3072 bits, 1 no comment); 1 invalid line(s).
-# Read-only: the file was not changed.
-```
-
-The demo uses a built-in sample file with public test keys.
 
 ## Audit your authorized_keys file
 
@@ -145,7 +121,7 @@ Neither version edits `authorized_keys` files by itself.
 > Need the full version? **SSH KeyAudit** on PyForge:
 > [py-forge.com/products/ssh-keyaudit-fleet-key-inventory](https://py-forge.com/products/ssh-keyaudit-fleet-key-inventory?utm_source=github&utm_medium=readme&utm_campaign=ssh-keyaudit-lite)
 >
-> Or get all 51 current PyForge tools and future ones with the All-Access Pass ($99, one payment):
+> Or get every PyForge tool, current and future, with the All-Access Pass ($99, one payment):
 > [py-forge.com/pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=ssh-keyaudit-lite)
 
 ## Tests
